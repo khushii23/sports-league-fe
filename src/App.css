@@ -1,0 +1,140 @@
+/* ===== GLOBAL ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* ===== CONTAINER ===== */
+.app-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+
+.app-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #f8fafc;
+}
+
+/* ===== CONTROLS ===== */
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.controls input,
+.controls select {
+  background: #020617;
+  border: 1px solid #1e293b;
+  color: #e5e7eb;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.controls input:focus,
+.controls select:focus {
+  outline: none;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 1px #22c55e40;
+}
+
+/* ===== GRID ===== */
+.league-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+/* ===== CARD ===== */
+.league-card {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-height: 120px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.league-card:hover {
+  border-color: #22c55e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== TEXT ===== */
+.league-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #f1f5f9;
+  margin-bottom: 4px;
+
+  /* prevent overlap with badge */
+  padding-right: 56px;
+}
+
+.league-sport {
+  font-size: 13px;
+  color: #94a3b8;
+  padding-right: 56px;
+}
+
+.league-alt {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 6px;
+  padding-right: 56px;
+}
+
+/* ===== BADGE FIX (pure CSS, no JSX change) ===== */
+.badge {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+
+  /* keep badge visually top-right WITHOUT overlapping text */
+  align-self: flex-end;
+  margin-top: -4px;
+  margin-bottom: 6px;
+
+  background: #020617;
+  border-radius: 8px;
+  padding: 4px;
+  border: 1px solid #1e293b;
+}
+
+/* ===== LOADING ===== */
+.loading {
+  padding: 40px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 640px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .app-title {
+    font-size: 22px;
+  }
+}
